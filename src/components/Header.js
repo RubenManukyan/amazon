@@ -1,13 +1,25 @@
 import React from 'react';
 import { Search } from 'lucide-react';
 
-const Header = ({ searchQuery, setSearchQuery }) => {
+const Header = ({ searchQuery, setSearchQuery, currentPage, setCurrentPage }) => {
+  const handleLogoClick = (e) => {
+    e.preventDefault();
+    setCurrentPage('home');
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    if (currentPage !== 'home') {
+      setCurrentPage('home');
+    }
+  };
+
   return (
     <header className="header">
       <div className="header-container">
         <div className="header-left">
-          <a href="/" className="logo">
-            <span className="logo-accent">Amazon</span> Heaven
+          <a href="/" className="logo" onClick={handleLogoClick}>
+            <span className="logo-accent">Quick</span> Finder
           </a>
         </div>
         
@@ -16,7 +28,7 @@ const Header = ({ searchQuery, setSearchQuery }) => {
             type="text" 
             placeholder="Search for products, brands and more..." 
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={handleSearchChange}
           />
           <button className="search-btn">
             <Search size={20} />
@@ -28,3 +40,4 @@ const Header = ({ searchQuery, setSearchQuery }) => {
 };
 
 export default Header;
+
